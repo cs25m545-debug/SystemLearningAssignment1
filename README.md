@@ -12,7 +12,7 @@ ratio is **10.157x** at 2-bit weights (**0.894 MB**), but accuracy collapses
 to approximately chance; it is not an accuracy-preserving recommendation.
 All results use the official 10,000-image test set, not synthetic examples.
 
-Deliverables: [single PDF](artifacts/assignment2/Assignment2.pdf), native
+Deliverables: [single PDF](artifacts/assignment2/CS25M545_Harshit.pdf), native
 [W&B chart](artifacts/assignment2/wandb-parallel.png),
 [measurements](artifacts/assignment2/results.json), and the selected epoch-96
 checkpoint `artifacts/assignment2/baseline.pt`. Training history, exact settings,
@@ -90,7 +90,7 @@ uv run --locked python -m mobilenet report \
   --training artifacts/assignment2 \
   --results artifacts/assignment2/results.json \
   --wandb-panel artifacts/assignment2/wandb-parallel.png \
-  --output artifacts/assignment2/Assignment2.pdf
+  --output artifacts/assignment2/CS25M545_Harshit.pdf
 ```
 
 The report refuses a submission PDF without completed real training, at least
