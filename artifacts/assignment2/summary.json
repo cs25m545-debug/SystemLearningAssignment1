@@ -1,0 +1,6 @@
+{
+  "completed_epochs": 100,
+  "best_validation_accuracy": 93.18,
+  "elapsed_seconds": 2686.3210844999994,
+  "synthetic": false
+}

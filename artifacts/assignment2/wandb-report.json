@@ -1,0 +1,59 @@
+{
+  "report_url": "https://wandb.ai/cs25m545-indian-institute-of-technology-madras/mobilenet-cifar10-assignment2/reports/CS6886W-Assignment-2---MobileNet-v2-packed-compression--VmlldzoxODM3NzE5Nw==",
+  "runs": [
+    {
+      "id": "fa05vc29",
+      "url": "https://wandb.ai/cs25m545-indian-institute-of-technology-madras/mobilenet-cifar10-assignment2/runs/fa05vc29",
+      "weight_bits": 8,
+      "activation_bits": 8
+    },
+    {
+      "id": "yfyypab0",
+      "url": "https://wandb.ai/cs25m545-indian-institute-of-technology-madras/mobilenet-cifar10-assignment2/runs/yfyypab0",
+      "weight_bits": 8,
+      "activation_bits": 4
+    },
+    {
+      "id": "xmp2eiab",
+      "url": "https://wandb.ai/cs25m545-indian-institute-of-technology-madras/mobilenet-cifar10-assignment2/runs/xmp2eiab",
+      "weight_bits": 8,
+      "activation_bits": 2
+    },
+    {
+      "id": "3fmsl1em",
+      "url": "https://wandb.ai/cs25m545-indian-institute-of-technology-madras/mobilenet-cifar10-assignment2/runs/3fmsl1em",
+      "weight_bits": 4,
+      "activation_bits": 8
+    },
+    {
+      "id": "9pq5cqeu",
+      "url": "https://wandb.ai/cs25m545-indian-institute-of-technology-madras/mobilenet-cifar10-assignment2/runs/9pq5cqeu",
+      "weight_bits": 4,
+      "activation_bits": 4
+    },
+    {
+      "id": "mjzewasc",
+      "url": "https://wandb.ai/cs25m545-indian-institute-of-technology-madras/mobilenet-cifar10-assignment2/runs/mjzewasc",
+      "weight_bits": 4,
+      "activation_bits": 2
+    },
+    {
+      "id": "zj7rrm16",
+      "url": "https://wandb.ai/cs25m545-indian-institute-of-technology-madras/mobilenet-cifar10-assignment2/runs/zj7rrm16",
+      "weight_bits": 2,
+      "activation_bits": 8
+    },
+    {
+      "id": "8vqt9mfq",
+      "url": "https://wandb.ai/cs25m545-indian-institute-of-technology-madras/mobilenet-cifar10-assignment2/runs/8vqt9mfq",
+      "weight_bits": 2,
+      "activation_bits": 4
+    },
+    {
+      "id": "bbah7ywo",
+      "url": "https://wandb.ai/cs25m545-indian-institute-of-technology-madras/mobilenet-cifar10-assignment2/runs/bbah7ywo",
+      "weight_bits": 2,
+      "activation_bits": 2
+    }
+  ]
+}

@@ -25,7 +25,7 @@ submission = ["wandb-workspaces==0.2.0", "playwright==1.51.0"]
 vgg6 = "vgg6.cli:main"
 
 [tool.setuptools.packages.find]
-include = ["vgg6*"]
+include = ["vgg6*", "mobilenet*"]
 
 [tool.ruff]
 line-length = 100

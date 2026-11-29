@@ -1,4 +1,121 @@
-# CS6886W Assignment 1: VGG6 / CIFAR-10
+# CS6886W Assignments: CIFAR-10
+
+## Assignment 2: MobileNet-v2 and original packed compression
+
+Assignment 1 below is unchanged. Assignment 2 lives in `mobilenet/`, with separate
+training, evaluation, compression and PDF generation. Results are not claimed
+until verified. **The full 100-epoch baseline and all nine real compression
+evaluations are complete.** Baseline test top-1 is **92.85%**; W8/A8 retains
+**92.84%** with **2.546 MB** persistent model tensor state (**3.567x** model
+ratio). W4/A8 achieves **90.73%**, **1.445 MB**, **6.286x**. The maximum model
+ratio is **10.157x** at 2-bit weights (**0.894 MB**), but accuracy collapses
+to approximately chance; it is not an accuracy-preserving recommendation.
+All results use the official 10,000-image test set, not synthetic examples.
+
+Deliverables: [single PDF](artifacts/assignment2/Assignment2.pdf), native
+[W&B chart](artifacts/assignment2/wandb-parallel.png),
+[measurements](artifacts/assignment2/results.json), and the selected epoch-96
+checkpoint `artifacts/assignment2/baseline.pt`. Training history, exact settings,
+environment and completion summary are alongside them. See
+`artifacts/assignment2/wandb-report.json` for the verified report and nine run URLs.
+
+Install the pinned Python 3.11 environment with `uv sync --locked --extra dev
+--extra submission --python 3.11`. The existing dependencies are reused;
+no compression library is required. Set `OMP_NUM_THREADS=1` to limit CPU usage
+in this shared environment. GPU training is one process, not parallel jobs.
+
+Exact real-run commands (fresh output directories are required):
+
+```bash
+OMP_NUM_THREADS=1 uv run --locked python -m mobilenet train \
+  --epochs 100 --batch-size 128 --learning-rate 0.1 --width-mult 1.0 \
+  --dropout 0.2 --device mps --output runs/assignment2-reproduction/baseline
+OMP_NUM_THREADS=1 uv run --locked python -m mobilenet sweep \
+  --checkpoint runs/assignment2-reproduction/baseline/best.pt --batch-size 128 \
+  --device mps --output runs/assignment2-reproduction/evaluation
+uv run --locked --extra dev pytest -q tests/test_mobilenet.py
+```
+
+To reevaluate the supplied real checkpoint without retraining, use
+`--checkpoint artifacts/assignment2/baseline.pt` with a fresh sweep output
+directory. Reproduction results are deliberately outside the published artifacts.
+
+Use `--device cuda` on an available NVIDIA GPU, or `cpu` for small smoke tests.
+The model starts from scratch. Width=1, dropout=0.2, BN eps=1e-5/momentum=0.1;
+the stem and first 24-channel block use stride 1 for CIFAR. Training uses
+Nesterov SGD (momentum 0.9), cosine LR, weight decay 0.0005, cross-entropy,
+random crop/flip, and the normalization documented below. Cutout is disabled
+for Assignment 2. The 45k/5k split, random initialization and shuffle use seed
+42; workers=0 and deterministic algorithms are enabled. The official 10k test
+set is never used during baseline training/checkpoint selection.
+
+The sweep evaluates nine W/A settings: 8/8, 8/4, 8/2, 4/8, 4/4, 4/2, 2/8,
+2/4, 2/2. `results.json` saves all real accuracies, seconds, byte accounting,
+selected epoch, environment and training configuration. Test comparisons are
+descriptive; selecting a deployment configuration on this test set is biased.
+
+**Actual storage, not fake quantization:** explicit shifts/masks pack 2/4/8-bit
+codes into uint8 buffers. Every convolution/linear weight is stored packed,
+with per-output-channel FP32 scales; no persistent FP32 weight cache remains.
+All 19 feature-block boundary activations are packed with dynamic per-tensor
+scales and their FP32 boundary outputs released. Inside-block/residual
+activations, BN, biases, image inputs, pooling and logits remain FP32.
+Weights/activation payloads live on CPU; BN and arithmetic use the selected
+compute device, with temporary decoding and transfers. This is not integer-only
+execution and can be slower than FP32.
+
+Memory accounting includes byte padding, scales, int64 shape/bit-width headers
+and unchanged parameter/buffer state, measured from actual unique tensor
+storage, not `.pt` size. Model MB is decimal bytes/1e6. Python object/allocator
+overhead is excluded. The activation ratio sums the 19 recorded boundary
+representations at a fixed full evaluation batch; it is **not** total live peak
+activation RAM. Runtime also includes decoded layers, FP32 internal block
+tensors, packing intermediates and backend workspaces/caches. No peak
+RSS/VRAM reduction is claimed from persistent tensor ratios alone.
+
+Publish only measured metrics/configuration to an authorized W&B account
+(never credentials, source, images or model checkpoints), then create and
+export the required **native W&B Parallel Coordinates** panel:
+
+```bash
+uv run --locked wandb login
+uv run --locked --extra submission python scripts/assignment2_wandb.py \
+  --results artifacts/assignment2/results.json --entity YOUR_ENTITY \
+  --output runs/assignment2-publication/wandb-report.json
+uv run --locked --extra submission python scripts/export_wandb_panel.py \
+  --report runs/assignment2-publication/wandb-report.json \
+  --output runs/assignment2-publication/wandb-parallel.png \
+  --expected-value 8 --metric-label 'Test (%)'
+uv run --locked python -m mobilenet report \
+  --training artifacts/assignment2 \
+  --results artifacts/assignment2/results.json \
+  --wandb-panel artifacts/assignment2/wandb-parallel.png \
+  --output artifacts/assignment2/Assignment2.pdf
+```
+
+The report refuses a submission PDF without completed real training, at least
+eight results, and a native panel image. A draft is explicitly labeled and
+is not suitable for submission. Browser export requires Playwright Chromium
+(`uv run --locked --extra submission playwright install chromium` if missing).
+W&B account/team access is needed to view a private remote report. Google-form
+submission is manual; no form URL was supplied.
+
+No-download smoke test, with clearly synthetic results:
+
+```bash
+OMP_NUM_THREADS=1 uv run --locked python -m mobilenet train \
+  --synthetic --epochs 1 --width-mult 0.1 --batch-size 8 \
+  --device cpu --output runs/assignment2-smoke-new/train
+OMP_NUM_THREADS=1 uv run --locked python -m mobilenet sweep \
+  --checkpoint runs/assignment2-smoke-new/train/best.pt \
+  --device cpu --batch-size 8 --output runs/assignment2-smoke-new/evaluation
+uv run --locked python -m mobilenet report --draft \
+  --training runs/assignment2-smoke-new/train \
+  --results runs/assignment2-smoke-new/evaluation/results.json \
+  --output reports/assignment2-smoke.pdf
+```
+
+## Assignment 1: VGG6 / CIFAR-10
 
 Repository: https://github.com/cs25m545-debug/SystemLearningAssignment1
 

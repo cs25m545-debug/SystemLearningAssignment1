@@ -1,0 +1,23 @@
+{
+  "data": {
+    "activation": "relu",
+    "optimizer": "nesterov",
+    "batch_size": 128,
+    "epochs": 100,
+    "learning_rate": 0.1,
+    "weight_decay": 0.0005,
+    "momentum": 0.9,
+    "seed": 42,
+    "split_seed": 42,
+    "validation_size": 5000,
+    "workers": 0,
+    "device": "mps",
+    "data_dir": "data",
+    "scheduler": "cosine",
+    "cutout": 0,
+    "synthetic": false,
+    "group": "baseline"
+  },
+  "width_mult": 1.0,
+  "dropout": 0.2
+}
